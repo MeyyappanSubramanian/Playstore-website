@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PlayStore - Discover and download millions of apps, games, movies, and more." />
+  <title>PlayStore – Apps, Games & More</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='playstore' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2334a853'/%3E%3Cstop offset='50%25' style='stop-color:%23018775'/%3E%3Cstop offset='100%25' style='stop-color:%231976d2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23playstore)'/%3E%3Cpath d='M10 10l8 6-8 6z' fill='white'/%3E%3Cpath d='M20 12l-2 2 2 2z' fill='%23fbbc04'/%3E%3Cpath d='M20 16l-2 2 2 2z' fill='%23ea4335'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="playstore-logo-3d"></span>
+      PlayStore
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="theme-toggle-btn" title="Toggle theme"><i class="bi bi-moon-stars-fill"></i></button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto ms-3 gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home 1</a></li>
+        <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Apps</a></li>
+        <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle-btn" title="Toggle theme"><i class="bi bi-moon-stars-fill"></i></button>
+        <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Offcanvas Menu -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu">
+  <div class="offcanvas-header border-bottom">
+    <span class="navbar-brand mb-0">
+      <span class="playstore-logo-3d"></span>
+      PlayStore
+    </span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav gap-1 mb-3">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+      <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+      <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="services.html">Apps</a></li>
+      <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+      <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+      <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="d-grid gap-2">
+      <a href="login.html" class="btn btn-outline-primary">Login</a>
+      <a href="register.html" class="btn btn-primary">Sign Up</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<main>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="badge bg-white text-primary fw-semibold px-3 py-2 mb-3" style="border-radius:50px;font-size:.85rem;">
+            🎉 Over 3 Billion Downloads
+          </p>
+          <h1 class="fw-bold mb-3">Download Apps, Games<br>&amp; More</h1>
+          <p class="mb-4">Discover the best apps and games for Android and iOS. Free &amp; paid apps, trusted by millions worldwide.</p>
+          <div class="hero-search mb-4">
+            <i class="bi bi-search ms-2 text-muted"></i>
+            <input type="text" placeholder="Search apps, games, movies..." />
+            <button class="btn btn-primary">Search</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="services.html" class="store-badge"><i class="bi bi-google-play"></i> Google Play</a>
+            <a href="services.html" class="store-badge"><i class="bi bi-apple"></i> App Store</a>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+          <div class="hero-3d-devices">
+            <div class="device-container device-1">
+              <div class="device phone">
+                <div class="device-screen">
+                  <div class="app-grid">
+                    <div class="app-icon-mini">🎮</div>
+                    <div class="app-icon-mini">🎵</div>
+                    <div class="app-icon-mini">📸</div>
+                    <div class="app-icon-mini">🛒</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="device-container device-2">
+              <div class="device tablet">
+                <div class="device-screen">
+                  <div class="app-grid">
+                    <div class="app-icon-mini">💼</div>
+                    <div class="app-icon-mini">📚</div>
+                    <div class="app-icon-mini">❤️</div>
+                    <div class="app-icon-mini">🔧</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="device-container device-3">
+              <div class="device laptop">
+                <div class="device-screen">
+                  <div class="app-grid-large">
+                    <div class="app-icon-large">🎯</div>
+                    <div class="app-icon-large">�</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Chips -->
+  <section class="py-3" style="border-bottom:1px solid var(--border-color);">
+    <div class="container">
+      <div class="category-chips">
+        <span class="chip active">🏠 All</span>
+        <span class="chip">🎮 Games</span>
+        <span class="chip">📱 Apps</span>
+        <span class="chip">🎵 Music</span>
+        <span class="chip">📚 Education</span>
+        <span class="chip">💼 Business</span>
+        <span class="chip">❤️ Health</span>
+        <span class="chip">🛒 Shopping</span>
+        <span class="chip">📸 Photography</span>
+        <span class="chip">🔧 Tools</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured / Promo Banner -->
+  <section>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="promo-banner">
+            <div class="row align-items-center">
+              <div class="col-sm-8">
+                <span class="badge bg-warning text-dark fw-bold mb-2">FEATURED</span>
+                <h2 class="fw-bold text-white mb-2">Editor's Choice 2026</h2>
+                <p class="text-white opacity-75 mb-3">Hand-picked by our team – the best apps of the year across all categories.</p>
+                <a href="services.html" class="btn btn-light fw-semibold">Explore Now <i class="bi bi-arrow-right"></i></a>
+              </div>
+              <div class="col-sm-4 text-center d-none d-sm-block">
+                <div style="font-size:7rem;">🏆</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="promo-banner h-100" style="background:linear-gradient(135deg,#4285f4,#1a73e8);">
+            <span class="badge bg-white text-primary fw-bold mb-2">NEW</span>
+            <h4 class="fw-bold text-white mb-2">Games Week</h4>
+            <p class="text-white opacity-75 mb-3">Top games 50% off this week only!</p>
+            <a href="pricing.html" class="btn btn-light btn-sm fw-semibold">View Deals</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Charts -->
+  <section class="bg-tertiary">
+    <div class="container">
+      <div class="section-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="section-title">Top Charts</h2>
+          <p class="section-sub">Most downloaded apps right now</p>
+        </div>
+        <a href="services.html" class="btn btn-outline-primary btn-sm">See All</a>
+      </div>
+      <div class="row g-3">
+        <!-- App cards -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="app-card text-center" style="animation: slideInFromLeft 0.6s ease-out; animation-delay: 0.1s; animation-fill-mode: both;">
+            <div class="app-icon mx-auto" style="background:#e3f2fd;"><span>🎮</span></div>
+            <div class="app-name">Pixel Quest</div>
+            <div class="app-category">Games</div>
+            <div class="app-rating justify-content-center"><i class="bi bi-star-fill star"></i> 4.8</div>
+            <button class="btn btn-primary btn-sm w-100 mt-2 btn-install">Install</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="app-card text-center" style="animation: slideInFromLeft 0.6s ease-out; animation-delay: 0.2s; animation-fill-mode: both;">
+            <div class="app-icon mx-auto" style="background:#fce4ec;"><span>🎵</span></div>
+            <div class="app-name">BeatFlow</div>
+            <div class="app-category">Music</div>
+            <div class="app-rating justify-content-center"><i class="bi bi-star-fill star"></i> 4.7</div>
+            <button class="btn btn-primary btn-sm w-100 mt-2 btn-install">Install</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="app-card text-center" style="animation: slideInFromBottom 0.6s ease-out; animation-delay: 0.3s; animation-fill-mode: both;">
+            <div class="app-icon mx-auto" style="background:#e8f5e9;"><span>💪</span></div>
+            <div class="app-name">FitTrack Pro</div>
+            <div class="app-category">Health</div>
+            <div class="app-rating justify-content-center"><i class="bi bi-star-fill star"></i> 4.9</div>
+            <button class="btn btn-primary btn-sm w-100 mt-2 btn-install">Install</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="app-card text-center" style="animation: slideInFromTop 0.6s ease-out; animation-delay: 0.4s; animation-fill-mode: both;">
+            <div class="app-icon mx-auto" style="background:#fff3e0;"><span>📸</span></div>
+            <div class="app-name">SnapEdit</div>
+            <div class="app-category">Photography</div>
+            <div class="app-rating justify-content-center"><i class="bi bi-star-fill star"></i> 4.6</div>
+            <button class="btn btn-primary btn-sm w-100 mt-2 btn-install">Install</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="app-card text-center" style="animation: slideInFromRight 0.6s ease-out; animation-delay: 0.5s; animation-fill-mode: both;">
+            <div class="app-icon mx-auto" style="background:#f3e5f5;"><span>📚</span></div>
+            <div class="app-name">LearnIt</div>
+            <div class="app-category">Education</div>
+            <div class="app-rating justify-content-center"><i class="bi bi-star-fill star"></i> 4.5</div>
+            <button class="btn btn-primary btn-sm w-100 mt-2 btn-install">Free</button>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="app-card text-center" style="animation: slideInFromRight 0.6s ease-out; animation-delay: 0.6s; animation-fill-mode: both;">
+            <div class="app-icon mx-auto" style="background:#e0f7fa;"><span>🗺️</span></div>
+            <div class="app-name">MapGo</div>
+            <div class="app-category">Navigation</div>
+            <div class="app-rating justify-content-center"><i class="bi bi-star-fill star"></i> 4.7</div>
+            <button class="btn btn-primary btn-sm w-100 mt-2 btn-install">Free</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Releases -->
+  <section>
+    <div class="container">
+      <div class="section-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <h2 class="section-title">New Releases</h2>
+          <p class="section-sub">Fresh apps added this week</p>
+        </div>
+        <a href="services.html" class="btn btn-outline-primary btn-sm">Browse All</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="app-card-horizontal">
+            <div class="app-icon-sm" style="background:#e8f5e9;font-size:1.6rem;">🌿</div>
+            <div class="flex-grow-1">
+              <div class="app-name">GreenLife</div>
+              <div class="app-category">Lifestyle</div>
+              <div class="app-rating"><i class="bi bi-star-fill star"></i> 4.3 · Free</div>
+            </div>
+            <button class="btn btn-outline-primary btn-sm btn-install">Get</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="app-card-horizontal">
+            <div class="app-icon-sm" style="background:#e3f2fd;font-size:1.6rem;">🤖</div>
+            <div class="flex-grow-1">
+              <div class="app-name">AIChatBot</div>
+              <div class="app-category">Productivity</div>
+              <div class="app-rating"><i class="bi bi-star-fill star"></i> 4.8 · Free</div>
+            </div>
+            <button class="btn btn-outline-primary btn-sm btn-install">Get</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="app-card-horizontal">
+            <div class="app-icon-sm" style="background:#fff3e0;font-size:1.6rem;">🍕</div>
+            <div class="flex-grow-1">
+              <div class="app-name">FoodieMap</div>
+              <div class="app-category">Food & Drink</div>
+              <div class="app-rating"><i class="bi bi-star-fill star"></i> 4.5 · Free</div>
+            </div>
+            <button class="btn btn-outline-primary btn-sm btn-install">Get</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="app-card-horizontal">
+            <div class="app-icon-sm" style="background:#fce4ec;font-size:1.6rem;">💬</div>
+            <div class="flex-grow-1">
+              <div class="app-name">ChitChat</div>
+              <div class="app-category">Communication</div>
+              <div class="app-rating"><i class="bi bi-star-fill star"></i> 4.6 · Free</div>
+            </div>
+            <button class="btn btn-outline-primary btn-sm btn-install">Get</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="app-card-horizontal">
+            <div class="app-icon-sm" style="background:#f3e5f5;font-size:1.6rem;">🧘</div>
+            <div class="flex-grow-1">
+              <div class="app-name">CalmMind</div>
+              <div class="app-category">Wellness</div>
+              <div class="app-rating"><i class="bi bi-star-fill star"></i> 4.7 · Free</div>
+            </div>
+            <button class="btn btn-outline-primary btn-sm btn-install">Get</button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="app-card-horizontal">
+            <div class="app-icon-sm" style="background:#e0f7fa;font-size:1.6rem;">💰</div>
+            <div class="flex-grow-1">
+              <div class="app-name">WalletWise</div>
+              <div class="app-category">Finance</div>
+              <div class="app-rating"><i class="bi bi-star-fill star"></i> 4.4 · Free</div>
+            </div>
+            <button class="btn btn-outline-primary btn-sm btn-install">Get</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section style="background:linear-gradient(135deg,#01875f,#005940);color:white;">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="display-5 fw-bold">3B+</div>
+          <div class="opacity-75 mt-1">Downloads</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="display-5 fw-bold">500K+</div>
+          <div class="opacity-75 mt-1">Apps & Games</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="display-5 fw-bold">190+</div>
+          <div class="opacity-75 mt-1">Countries</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="display-5 fw-bold">4.8★</div>
+          <div class="opacity-75 mt-1">Avg Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="bg-tertiary">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Why Choose PlayStore?</h2>
+        <p class="section-sub mx-auto">We make it easy, safe, and fun to find your next favorite app.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-card" style="animation: slideInFromLeft 0.8s ease-out; animation-delay: 0.1s; animation-fill-mode: both;">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #e8f5e9, #c8e6c9);">
+              <div style="font-size: 2rem;">🔒</div>
+            </div>
+            <h5 class="fw-bold mb-2">Secure &amp; Verified</h5>
+            <p class="text-muted small">Every app is scanned and verified before listing.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-card" style="animation: slideInFromBottom 0.8s ease-out; animation-delay: 0.2s; animation-fill-mode: both;">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb);">
+              <div style="font-size: 2rem;">⚡</div>
+            </div>
+            <h5 class="fw-bold mb-2">Fast Downloads</h5>
+            <p class="text-muted small">Lightning-fast CDN ensures quick installs worldwide.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-card" style="animation: slideInFromTop 0.8s ease-out; animation-delay: 0.3s; animation-fill-mode: both;">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #fff3e0, #ffe0b2);">
+              <div style="font-size: 2rem;">⭐</div>
+            </div>
+            <h5 class="fw-bold mb-2">Curated Quality</h5>
+            <p class="text-muted small">Editor-picked apps you can trust and love.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-card" style="animation: slideInFromRight 0.8s ease-out; animation-delay: 0.4s; animation-fill-mode: both;">
+            <div class="feature-icon" style="background: linear-gradient(135deg, #f3e5f5, #e1bee7);">
+              <div style="font-size: 2rem;">🎧</div>
+            </div>
+            <h5 class="fw-bold mb-2">24/7 Support</h5>
+            <p class="text-muted small">Our team is always ready to help you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3">Ready to Explore?</h2>
+      <p class="text-muted mb-4">Join millions of users discovering apps every day.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="register.html" class="btn btn-primary btn-lg">Get Started Free</a>
+        <a href="services.html" class="btn btn-outline-primary btn-lg">Browse Apps</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-main footer-compact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-brand"><span class="brand-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span>Play</div>
+        <p class="small mb-3">Discover, download, and enjoy millions of apps, games, and digital content worldwide.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Support -->
+      <div class="col-lg-2 col-md-3 col-6">
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Developer Docs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="404.html">Report Issue</a></li>
+        </ul>
+      </div>
+      <!-- Newsletter -->
+      <div class="col-lg-5 col-md-6">
+        <div class="footer-heading">Stay Updated</div>
+        <p class="small mb-3">Get the latest app releases and deals in your inbox.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <div class="newsletter-input-group mb-2">
+            <input type="email" placeholder="Enter your email…" required />
+            <button class="btn btn-primary btn-sm">Subscribe</button>
+          </div>
+        </form>
+        <p class="small" style="color:#5f6368;">No spam, unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <span>© 2026 PlayStore. All rights reserved.</span>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-muted small">Privacy</a>
+        <a href="#" class="text-muted small">Terms</a>
+        <a href="dashboard.html" class="text-muted small">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

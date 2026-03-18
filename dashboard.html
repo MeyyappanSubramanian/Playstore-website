@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='playstore' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2334a853'/%3E%3Cstop offset='50%25' style='stop-color:%23018775'/%3E%3Cstop offset='100%25' style='stop-color:%231976d2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23playstore)'/%3E%3Cpath d='M10 10l8 6-8 6z' fill='white'/%3E%3Cpath d='M20 12l-2 2 2 2z' fill='%23fbbc04'/%3E%3Cpath d='M20 16l-2 2 2 2z' fill='%23ea4335'/%3E%3C/svg%3E">
+  <title>Admin Dashboard – PlayStore</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    // Check if user is logged in or has dashboard access flag
+    const isLoggedIn = sessionStorage.getItem('isLoggedIn') || localStorage.getItem('isLoggedIn');
+    const hasDashboardAccess = sessionStorage.getItem('dashboardAccess');
+    
+    // Allow access if logged in or has dashboard access flag
+    if (!isLoggedIn && !hasDashboardAccess) {
+      // Only redirect if no access flag and not logged in
+      window.location.href = 'index.html';
+    }
+    
+    // Clear dashboard access flag after checking
+    if (hasDashboardAccess) {
+      sessionStorage.removeItem('dashboardAccess');
+    }
+  </script>
+</head>
+<body class="dashboard-body">
+
+<!-- ===== DASHBOARD LAYOUT ===== -->
+<div class="dash-wrapper">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="dash-sidebar" id="dashSidebar">
+    <div class="dash-sidebar-header">
+      <a href="index.html" class="navbar-brand">
+        <span class="playstore-logo-3d"></span>
+        PlayStore
+      </a>
+      <button class="btn p-1 d-lg-none" onclick="toggleSidebar()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <nav class="dash-nav">
+      <div class="dash-nav-label">MAIN</div>
+      <a href="#" class="dash-nav-link active" onclick="showSection('analytics', this)">
+        <i class="bi bi-bar-chart-fill"></i> Analytics
+      </a>
+      <a href="#" class="dash-nav-link" onclick="showSection('users', this)">
+        <i class="bi bi-people-fill"></i> Users
+        <span class="badge bg-primary ms-auto">2.4k</span>
+      </a>
+      <a href="#" class="dash-nav-link" onclick="showSection('orders', this)">
+        <i class="bi bi-bag-fill"></i> Orders
+        <span class="badge bg-warning text-dark ms-auto">12</span>
+      </a>
+      <a href="#" class="dash-nav-link" onclick="showSection('messages', this)">
+        <i class="bi bi-chat-dots-fill"></i> Messages
+        <span class="badge bg-danger ms-auto">5</span>
+      </a>
+
+      <div class="dash-nav-label mt-3">SETTINGS</div>
+      <a href="#" class="dash-nav-link">
+        <i class="bi bi-gear-fill"></i> Settings
+      </a>
+      <a href="#" class="dash-nav-link">
+        <i class="bi bi-shield-fill-check"></i> Security
+      </a>
+      <a href="index.html" class="dash-nav-link" style="color:#dc3545;">
+        <i class="bi bi-box-arrow-left"></i> Back to Site
+      </a>
+    </nav>
+
+    <!-- Admin Profile -->
+    <div class="dash-sidebar-footer">
+      <div class="d-flex align-items-center gap-2">
+        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold"
+             style="width:38px;height:38px;font-size:.85rem;flex-shrink:0;">AD</div>
+        <div>
+          <div class="fw-semibold" style="font-size:.85rem;color:var(--text-primary);">Admin User</div>
+          <div style="font-size:.72rem;color:var(--text-secondary);">admin@playstore.com</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <div class="dash-main" id="dashMain">
+
+    <!-- Top Header Bar -->
+    <header class="dash-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn p-1 d-lg-none" onclick="toggleSidebar()">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <h5 class="mb-0 fw-bold" id="sectionTitle">Analytics</h5>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle-btn" title="Toggle theme"><i class="bi bi-moon-stars-fill"></i></button>
+        <button class="btn btn-outline-secondary btn-sm position-relative">
+          <i class="bi bi-bell"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem;">7</span>
+        </button>
+        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold"
+             style="width:34px;height:34px;font-size:.8rem;cursor:pointer;">AD</div>
+      </div>
+    </header>
+
+    <!-- ========== SECTION: ANALYTICS ========== -->
+    <section id="section-analytics" class="dash-section active">
+      <div class="dash-section-inner">
+
+        <!-- Stat Cards -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(1,135,95,.12);color:var(--primary);">
+                <i class="bi bi-download"></i>
+              </div>
+              <div class="stat-value" data-target="3248000">0</div>
+              <div class="stat-label">Total Downloads</div>
+              <div class="stat-change positive"><i class="bi bi-arrow-up-short"></i> +12.4% this month</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(66,133,244,.12);color:#4285F4;">
+                <i class="bi bi-people-fill"></i>
+              </div>
+              <div class="stat-value" data-target="2431">0</div>
+              <div class="stat-label">Active Users</div>
+              <div class="stat-change positive"><i class="bi bi-arrow-up-short"></i> +8.1% this month</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(251,188,5,.12);color:#FBBC05;">
+                <i class="bi bi-bag-fill"></i>
+              </div>
+              <div class="stat-value" data-target="18740">0</div>
+              <div class="stat-label">Orders</div>
+              <div class="stat-change negative"><i class="bi bi-arrow-down-short"></i> -2.3% this month</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon" style="background:rgba(234,67,53,.12);color:#EA4335;">
+                <i class="bi bi-currency-dollar"></i>
+              </div>
+              <div class="stat-value" data-target="94320">0</div>
+              <div class="stat-label">Revenue ($)</div>
+              <div class="stat-change positive"><i class="bi bi-arrow-up-short"></i> +22.7% this month</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart + Top Apps -->
+        <div class="row g-3 mb-4">
+          <div class="col-lg-8">
+            <div class="dash-card h-100">
+              <div class="dash-card-header">
+                <span class="fw-semibold">Monthly Downloads (2026)</span>
+                <span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">This Year</span>
+              </div>
+              <div id="barChart" style="display:flex;align-items:flex-end;gap:8px;height:200px;padding:0 4px;"></div>
+              <div id="barLabels" style="display:flex;gap:8px;margin-top:8px;padding:0 4px;"></div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="dash-card h-100">
+              <div class="dash-card-header">
+                <span class="fw-semibold">Top Categories</span>
+              </div>
+              <div class="d-flex flex-column gap-3 mt-2">
+                <!-- category bar rows -->
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Games</span><span class="fw-semibold">38%</span>
+                  </div>
+                  <div class="progress" style="height:6px;border-radius:6px;">
+                    <div class="progress-bar" style="width:38%;background:var(--primary);"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Productivity</span><span class="fw-semibold">24%</span>
+                  </div>
+                  <div class="progress" style="height:6px;border-radius:6px;">
+                    <div class="progress-bar" style="width:24%;background:#4285F4;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Social</span><span class="fw-semibold">18%</span>
+                  </div>
+                  <div class="progress" style="height:6px;border-radius:6px;">
+                    <div class="progress-bar" style="width:18%;background:#FBBC05;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Health &amp; Fitness</span><span class="fw-semibold">12%</span>
+                  </div>
+                  <div class="progress" style="height:6px;border-radius:6px;">
+                    <div class="progress-bar" style="width:12%;background:#EA4335;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span>Education</span><span class="fw-semibold">8%</span>
+                  </div>
+                  <div class="progress" style="height:6px;border-radius:6px;">
+                    <div class="progress-bar" style="width:8%;background:#34A853;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <span class="fw-semibold">Recent Transactions</span>
+            <a href="#" class="small text-primary">View all</a>
+          </div>
+          <div class="table-responsive mt-2">
+            <table class="table table-hover align-middle mb-0" style="font-size:.88rem;">
+              <thead>
+                <tr style="color:var(--text-secondary);">
+                  <th class="fw-semibold">App</th>
+                  <th class="fw-semibold">User</th>
+                  <th class="fw-semibold">Amount</th>
+                  <th class="fw-semibold">Date</th>
+                  <th class="fw-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><div class="app-icon app-icon-sm" style="background:linear-gradient(135deg,#01875f,#34a853);font-size:1rem;">🎮</div>FitTrack Pro</div></td>
+                  <td>Ravi K.</td><td class="fw-semibold text-success">$6.99</td>
+                  <td style="color:var(--text-secondary);">Mar 18, 2026</td>
+                  <td><span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">Completed</span></td>
+                </tr>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><div class="app-icon app-icon-sm" style="background:linear-gradient(135deg,#4285F4,#34A853);font-size:1rem;">📚</div>StudyMate</div></td>
+                  <td>Priya S.</td><td class="fw-semibold text-success">$2.99</td>
+                  <td style="color:var(--text-secondary);">Mar 17, 2026</td>
+                  <td><span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">Completed</span></td>
+                </tr>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><div class="app-icon app-icon-sm" style="background:linear-gradient(135deg,#FBBC05,#EA4335);font-size:1rem;">🎵</div>BeatSync</div></td>
+                  <td>Arjun M.</td><td class="fw-semibold" style="color:#FBBC05;">$1.99</td>
+                  <td style="color:var(--text-secondary);">Mar 17, 2026</td>
+                  <td><span class="badge" style="background:rgba(251,188,5,.12);color:#FBBC05;">Pending</span></td>
+                </tr>
+                <tr>
+                  <td><div class="d-flex align-items-center gap-2"><div class="app-icon app-icon-sm" style="background:linear-gradient(135deg,#EA4335,#FBBC05);font-size:1rem;">🛡️</div>VaultLock</div></td>
+                  <td>Sneha P.</td><td class="fw-semibold text-danger">-$6.99</td>
+                  <td style="color:var(--text-secondary);">Mar 16, 2026</td>
+                  <td><span class="badge" style="background:rgba(234,67,53,.12);color:#EA4335;">Refunded</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== SECTION: USERS ========== -->
+    <section id="section-users" class="dash-section">
+      <div class="dash-section-inner">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h5 class="fw-bold mb-1">User Management</h5>
+            <p class="mb-0 small" style="color:var(--text-secondary);">Manage all registered users</p>
+          </div>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-person-plus-fill me-2"></i>Add User</button>
+        </div>
+
+        <!-- Search bar -->
+        <div class="input-group mb-4" style="max-width:400px;">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control" placeholder="Search users…" />
+        </div>
+
+        <div class="dash-card">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size:.88rem;">
+              <thead>
+                <tr style="color:var(--text-secondary);">
+                  <th><input type="checkbox" class="form-check-input" /></th>
+                  <th class="fw-semibold">User</th>
+                  <th class="fw-semibold">Email</th>
+                  <th class="fw-semibold">Role</th>
+                  <th class="fw-semibold">Downloads</th>
+                  <th class="fw-semibold">Status</th>
+                  <th class="fw-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTable">
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td><div class="d-flex align-items-center gap-2"><div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;font-size:.75rem;">RK</div>Ravi Kumar</div></td>
+                  <td style="color:var(--text-secondary);">ravi@email.com</td>
+                  <td><span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">User</span></td>
+                  <td>142</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger py-0 px-2 ms-1" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td><div class="d-flex align-items-center gap-2"><div class="rounded-circle bg-warning text-dark d-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;font-size:.75rem;">PS</div>Priya Sharma</div></td>
+                  <td style="color:var(--text-secondary);">priya@email.com</td>
+                  <td><span class="badge" style="background:rgba(66,133,244,.12);color:#4285F4;">Developer</span></td>
+                  <td>89</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger py-0 px-2 ms-1" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td><div class="d-flex align-items-center gap-2"><div class="rounded-circle bg-danger text-white d-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;font-size:.75rem;">AM</div>Arjun Mehta</div></td>
+                  <td style="color:var(--text-secondary);">arjun@email.com</td>
+                  <td><span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">User</span></td>
+                  <td>56</td>
+                  <td><span class="badge bg-secondary">Inactive</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger py-0 px-2 ms-1" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td><div class="d-flex align-items-center gap-2"><div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;font-size:.75rem;">SP</div>Sneha Patel</div></td>
+                  <td style="color:var(--text-secondary);">sneha@email.com</td>
+                  <td><span class="badge" style="background:rgba(251,188,5,.12);color:#FBBC05;">Admin</span></td>
+                  <td>203</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger py-0 px-2 ms-1" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="form-check-input" /></td>
+                  <td><div class="d-flex align-items-center gap-2"><div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center fw-bold" style="width:32px;height:32px;font-size:.75rem;">VR</div>Vikram Rao</div></td>
+                  <td style="color:var(--text-secondary);">vikram@email.com</td>
+                  <td><span class="badge" style="background:rgba(66,133,244,.12);color:#4285F4;">Developer</span></td>
+                  <td>317</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                  <td>
+                    <button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger py-0 px-2 ms-1" onclick="deleteRow(this)"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination -->
+          <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+            <span class="small" style="color:var(--text-secondary);">Showing 5 of 2,431 users</span>
+            <nav><ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#">«</a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">»</a></li>
+            </ul></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: ORDERS ========== -->
+    <section id="section-orders" class="dash-section">
+      <div class="dash-section-inner">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h5 class="fw-bold mb-1">Order Management</h5>
+            <p class="mb-0 small" style="color:var(--text-secondary);">Track all purchases and refunds</p>
+          </div>
+          <button class="btn btn-outline-primary btn-sm"><i class="bi bi-download me-2"></i>Export CSV</button>
+        </div>
+
+        <!-- Order stats row -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+              <div class="stat-value" style="font-size:1.6rem;">18,740</div>
+              <div class="stat-label">Total Orders</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+              <div class="stat-value" style="font-size:1.6rem;color:#01875f;">17,890</div>
+              <div class="stat-label">Completed</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+              <div class="stat-value" style="font-size:1.6rem;color:#FBBC05;">618</div>
+              <div class="stat-label">Pending</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card text-center">
+              <div class="stat-value" style="font-size:1.6rem;color:#EA4335;">232</div>
+              <div class="stat-label">Refunded</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" style="font-size:.88rem;">
+              <thead>
+                <tr style="color:var(--text-secondary);">
+                  <th class="fw-semibold">Order ID</th>
+                  <th class="fw-semibold">App</th>
+                  <th class="fw-semibold">Customer</th>
+                  <th class="fw-semibold">Amount</th>
+                  <th class="fw-semibold">Date</th>
+                  <th class="fw-semibold">Status</th>
+                  <th class="fw-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="fw-semibold">#ORD-9821</td>
+                  <td>FitTrack Pro</td>
+                  <td>Ravi Kumar</td>
+                  <td class="fw-semibold text-success">$6.99</td>
+                  <td style="color:var(--text-secondary);">Mar 18, 2026</td>
+                  <td><span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">Completed</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">#ORD-9820</td>
+                  <td>StudyMate AI</td>
+                  <td>Priya Sharma</td>
+                  <td class="fw-semibold text-success">$2.99</td>
+                  <td style="color:var(--text-secondary);">Mar 17, 2026</td>
+                  <td><span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">Completed</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">#ORD-9819</td>
+                  <td>BeatSync Music</td>
+                  <td>Arjun Mehta</td>
+                  <td class="fw-semibold" style="color:#FBBC05;">$1.99</td>
+                  <td style="color:var(--text-secondary);">Mar 17, 2026</td>
+                  <td><span class="badge" style="background:rgba(251,188,5,.12);color:#FBBC05;">Pending</span></td>
+                  <td>
+                    <select class="form-select form-select-sm py-0" style="font-size:.8rem;width:auto;" onchange="changeOrderStatus(this)">
+                      <option>Pending</option>
+                      <option>Completed</option>
+                      <option>Refunded</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">#ORD-9818</td>
+                  <td>VaultLock Security</td>
+                  <td>Sneha Patel</td>
+                  <td class="fw-semibold text-danger">-$6.99</td>
+                  <td style="color:var(--text-secondary);">Mar 16, 2026</td>
+                  <td><span class="badge" style="background:rgba(234,67,53,.12);color:#EA4335;">Refunded</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-eye"></i></button></td>
+                </tr>
+                <tr>
+                  <td class="fw-semibold">#ORD-9817</td>
+                  <td>CloudDrive Pro</td>
+                  <td>Vikram Rao</td>
+                  <td class="fw-semibold text-success">$4.99</td>
+                  <td style="color:var(--text-secondary);">Mar 15, 2026</td>
+                  <td><span class="badge" style="background:rgba(1,135,95,.12);color:var(--primary);">Completed</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary py-0 px-2"><i class="bi bi-eye"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION: MESSAGES ========== -->
+    <section id="section-messages" class="dash-section">
+      <div class="dash-section-inner">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h5 class="fw-bold mb-1">Messages</h5>
+            <p class="mb-0 small" style="color:var(--text-secondary);">Support inbox — 5 unread messages</p>
+          </div>
+          <button class="btn btn-primary btn-sm"><i class="bi bi-reply-fill me-2"></i>Compose</button>
+        </div>
+
+        <div class="dash-card p-0 overflow-hidden">
+          <div id="messagesList">
+
+            <!-- Message Item (Unread) -->
+            <div class="dash-message-item unread" onclick="markRead(this)">
+              <div class="dash-msg-avatar" style="background:var(--primary);">RK</div>
+              <div class="dash-msg-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <span class="fw-semibold">Ravi Kumar</span>
+                  <span class="small" style="color:var(--text-secondary);">2 hrs ago</span>
+                </div>
+                <div class="dash-msg-subject">Payment not processing for FitTrack Pro</div>
+                <div class="dash-msg-preview">I tried purchasing FitTrack Pro twice but my card keeps getting declined even though my bank says everything is fine…</div>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-message-item unread" onclick="markRead(this)">
+              <div class="dash-msg-avatar" style="background:#4285F4;">PS</div>
+              <div class="dash-msg-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <span class="fw-semibold">Priya Sharma</span>
+                  <span class="small" style="color:var(--text-secondary);">5 hrs ago</span>
+                </div>
+                <div class="dash-msg-subject">Developer account verification pending</div>
+                <div class="dash-msg-preview">I submitted my developer documents 3 days ago but still haven't received approval. Can you please check the status?</div>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-message-item unread" onclick="markRead(this)">
+              <div class="dash-msg-avatar" style="background:#FBBC05;color:#333;">AM</div>
+              <div class="dash-msg-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <span class="fw-semibold">Arjun Mehta</span>
+                  <span class="small" style="color:var(--text-secondary);">Yesterday</span>
+                </div>
+                <div class="dash-msg-subject">App crashes on Android 15</div>
+                <div class="dash-msg-preview">BeatSync crashes immediately on launch after the latest update on my Pixel 9 running Android 15. Please fix this urgently…</div>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-message-item unread" onclick="markRead(this)">
+              <div class="dash-msg-avatar" style="background:#EA4335;">SP</div>
+              <div class="dash-msg-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <span class="fw-semibold">Sneha Patel</span>
+                  <span class="small" style="color:var(--text-secondary);">Yesterday</span>
+                </div>
+                <div class="dash-msg-subject">Refund request for VaultLock</div>
+                <div class="dash-msg-preview">I purchased VaultLock Security but the premium features are not unlocking despite the payment being deducted…</div>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <div class="dash-message-item unread" onclick="markRead(this)">
+              <div class="dash-msg-avatar" style="background:#34A853;">VR</div>
+              <div class="dash-msg-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <span class="fw-semibold">Vikram Rao</span>
+                  <span class="small" style="color:var(--text-secondary);">2 days ago</span>
+                </div>
+                <div class="dash-msg-subject">New app submission — CloudDrive v2.1</div>
+                <div class="dash-msg-preview">I have submitted CloudDrive v2.1 for review. Please let me know if any additional information is required for approval…</div>
+              </div>
+              <span class="dash-unread-dot"></span>
+            </div>
+
+            <!-- Read message -->
+            <div class="dash-message-item" onclick="markRead(this)">
+              <div class="dash-msg-avatar" style="background:#9AA0A6;">NT</div>
+              <div class="dash-msg-body">
+                <div class="d-flex justify-content-between align-items-start">
+                  <span style="color:var(--text-secondary);">Nisha Tiwari</span>
+                  <span class="small" style="color:var(--text-secondary);">3 days ago</span>
+                </div>
+                <div class="dash-msg-subject" style="color:var(--text-secondary);">Question about subscription management</div>
+                <div class="dash-msg-preview">How do I manage multiple subscriptions? I have Pro and Basic on different devices and want to consolidate them…</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /dash-main -->
+</div><!-- /dash-wrapper -->
+
+<!-- Sidebar overlay for mobile -->
+<div class="dash-overlay" id="dashOverlay" onclick="toggleSidebar()"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='playstore' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2334a853'/%3E%3Cstop offset='50%25' style='stop-color:%23018775'/%3E%3Cstop offset='100%25' style='stop-color:%231976d2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23playstore)'/%3E%3Cpath d='M10 10l8 6-8 6z' fill='white'/%3E%3Cpath d='M20 12l-2 2 2 2z' fill='%23fbbc04'/%3E%3Cpath d='M20 16l-2 2 2 2z' fill='%23ea4335'/%3E%3C/svg%3E">
+  <title>Pricing – PlayStore</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="playstore-logo-3d"></span>PlayStore</a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button class="theme-toggle-btn"><i class="bi bi-moon-stars-fill"></i></button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuPricing"><i class="bi bi-list fs-4"></i></button>
+    </div>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto ms-3 gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+        <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Apps</a></li>
+        <li class="nav-item"><a class="nav-link active" href="pricing.html">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle-btn"><i class="bi bi-moon-stars-fill"></i></button>
+        <a href="login.html" class="btn btn-outline-primary btn-sm">Login</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenuPricing">
+  <div class="offcanvas-header border-bottom">
+    <span class="navbar-brand mb-0"><span class="playstore-logo-3d"></span>PlayStore</span>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav gap-1 mb-3">
+      <li><a class="nav-link" href="index.html">Home 1</a></li>
+      <li><a class="nav-link" href="home-2.html">Home 2</a></li>
+      <li><a class="nav-link" href="about.html">About</a></li>
+      <li><a class="nav-link" href="services.html">Apps</a></li>
+      <li><a class="nav-link" href="pricing.html">Pricing</a></li>
+      <li><a class="nav-link" href="blog.html">Blog</a></li>
+      <li><a class="nav-link" href="contact.html">Contact</a></li>
+      <li><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="d-grid gap-2">
+      <a href="login.html" class="btn btn-outline-primary">Login</a>
+      <a href="register.html" class="btn btn-primary">Sign Up</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero-section" style="padding:3.5rem 0;">
+    <div class="container text-center">
+      <h1 class="fw-bold mb-2">Simple, Transparent Pricing</h1>
+      <p class="opacity-75">Choose the plan that fits your needs. Upgrade or downgrade anytime.</p>
+      <!-- Toggle -->
+      <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
+        <span class="text-white fw-semibold">Monthly</span>
+        <div class="form-check form-switch mb-0">
+          <input class="form-check-input" type="checkbox" id="billingToggle" style="width:3rem;height:1.5rem;cursor:pointer;" />
+        </div>
+        <span class="text-white fw-semibold">Yearly <span class="badge bg-warning text-dark ms-1">Save 40%</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Cards -->
+  <section>
+    <div class="container">
+      <div class="row g-4 justify-content-center">
+        <!-- Free -->
+        <div class="col-md-6 col-lg-3">
+          <div class="pricing-card">
+            <div class="mb-3" style="font-size:2.5rem;">🆓</div>
+            <h3 class="fw-bold mb-1">Free</h3>
+            <p class="text-muted small">For casual users</p>
+            <div class="price">$<span>0</span><sup></sup><span class="price-period">/mo</span></div>
+            <ul class="feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Browse 500K+ apps</li>
+              <li><i class="bi bi-check-circle-fill"></i> Download free apps</li>
+              <li><i class="bi bi-check-circle-fill"></i> Basic search filters</li>
+              <li><i class="bi bi-check-circle-fill"></i> User reviews</li>
+              <li><i class="bi bi-x-circle-fill text-muted"></i> <span class="text-muted">No ads removal</span></li>
+              <li><i class="bi bi-x-circle-fill text-muted"></i> <span class="text-muted">No early access</span></li>
+              <li><i class="bi bi-x-circle-fill text-muted"></i> <span class="text-muted">No exclusive deals</span></li>
+            </ul>
+            <a href="register.html" class="btn btn-outline-primary w-100">Get Started Free</a>
+          </div>
+        </div>
+
+        <!-- Basic -->
+        <div class="col-md-6 col-lg-3">
+          <div class="pricing-card">
+            <div class="mb-3" style="font-size:2.5rem;">⚡</div>
+            <h3 class="fw-bold mb-1">Basic</h3>
+            <p class="text-muted small">For regular users</p>
+            <div class="price">$<span>2</span><sup>.99</sup><span class="price-period">/mo</span></div>
+            <ul class="feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Everything in Free</li>
+              <li><i class="bi bi-check-circle-fill"></i> No advertisements</li>
+              <li><i class="bi bi-check-circle-fill"></i> Early access to new apps</li>
+              <li><i class="bi bi-check-circle-fill"></i> Wishlist &amp; history</li>
+              <li><i class="bi bi-check-circle-fill"></i> Priority downloads</li>
+              <li><i class="bi bi-x-circle-fill text-muted"></i> <span class="text-muted">No exclusive deals</span></li>
+              <li><i class="bi bi-x-circle-fill text-muted"></i> <span class="text-muted">Family sharing</span></li>
+            </ul>
+            <a href="register.html" class="btn btn-outline-primary w-100">Start Free Trial</a>
+          </div>
+        </div>
+
+        <!-- Pro (Popular) -->
+        <div class="col-md-6 col-lg-3">
+          <div class="pricing-card popular">
+            <div class="popular-badge">⭐ Most Popular</div>
+            <div class="mb-3" style="font-size:2.5rem;">🚀</div>
+            <h3 class="fw-bold mb-1">Pro</h3>
+            <p style="color:rgba(255,255,255,.75);font-size:.85rem;">For power users</p>
+            <div class="price">$<span>6</span><sup>.99</sup><span class="price-period" style="color:rgba(255,255,255,.7);">/mo</span></div>
+            <ul class="feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Everything in Basic</li>
+              <li><i class="bi bi-check-circle-fill"></i> Exclusive weekly deals</li>
+              <li><i class="bi bi-check-circle-fill"></i> Family sharing (5 accounts)</li>
+              <li><i class="bi bi-check-circle-fill"></i> Cloud backup &amp; restore</li>
+              <li><i class="bi bi-check-circle-fill"></i> Beta program access</li>
+              <li><i class="bi bi-check-circle-fill"></i> Priority support</li>
+              <li><i class="bi bi-check-circle-fill"></i> Custom recommendations</li>
+            </ul>
+            <a href="register.html" class="btn btn-light fw-semibold w-100">Start Free Trial</a>
+          </div>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="col-md-6 col-lg-3">
+          <div class="pricing-card">
+            <div class="mb-3" style="font-size:2.5rem;">🏢</div>
+            <h3 class="fw-bold mb-1">Enterprise</h3>
+            <p class="text-muted small">For teams &amp; businesses</p>
+            <div class="price" style="font-size:1.8rem;">Custom</div>
+            <ul class="feature-list">
+              <li><i class="bi bi-check-circle-fill"></i> Everything in Pro</li>
+              <li><i class="bi bi-check-circle-fill"></i> Unlimited team accounts</li>
+              <li><i class="bi bi-check-circle-fill"></i> Dedicated account manager</li>
+              <li><i class="bi bi-check-circle-fill"></i> Custom app deployment</li>
+              <li><i class="bi bi-check-circle-fill"></i> SLA &amp; uptime guarantee</li>
+              <li><i class="bi bi-check-circle-fill"></i> SSO &amp; admin controls</li>
+              <li><i class="bi bi-check-circle-fill"></i> White-label options</li>
+            </ul>
+            <a href="contact.html" class="btn btn-outline-primary w-100">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Comparison Table -->
+      <div class="mt-5">
+        <h3 class="fw-bold text-center mb-4">Full Feature Comparison</h3>
+        <div class="table-responsive">
+          <table class="table table-bordered text-center align-middle">
+            <thead class="table-light">
+              <tr>
+                <th class="text-start" style="min-width:200px;">Feature</th>
+                <th>Free</th>
+                <th>Basic</th>
+                <th class="bg-primary-light">Pro</th>
+                <th>Enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-start">Browse apps</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+              <tr><td class="text-start">Download free apps</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+              <tr><td class="text-start">Ad-free experience</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td></tr>
+              <tr><td class="text-start">Early access</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td></tr>
+              <tr><td class="text-start">Exclusive deals</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td></tr>
+              <tr><td class="text-start">Family sharing</td><td>❌</td><td>❌</td><td>5 accounts</td><td>Unlimited</td></tr>
+              <tr><td class="text-start">Support</td><td>Community</td><td>Email</td><td>Priority</td><td>Dedicated</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-tertiary">
+    <div class="container">
+      <div class="section-header text-center">
+        <h2 class="section-title">Pricing FAQ</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion" id="pricingFaq">
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#pf1">Can I switch plans anytime?</button></h2>
+              <div id="pf1" class="accordion-collapse collapse show"><div class="accordion-body text-muted">Yes! Upgrade or downgrade at any time. Changes take effect at your next billing cycle.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pf2">Is there a free trial?</button></h2>
+              <div id="pf2" class="accordion-collapse collapse"><div class="accordion-body text-muted">Yes! Basic and Pro plans include a 7-day free trial. No credit card required to start.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pf3">What payment methods do you accept?</button></h2>
+              <div id="pf3" class="accordion-collapse collapse"><div class="accordion-body text-muted">We accept all major credit cards (Visa, Mastercard, Amex), PayPal, Google Pay, and Apple Pay.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pf4">What is your refund policy?</button></h2>
+              <div id="pf4" class="accordion-collapse collapse"><div class="accordion-body text-muted">We offer a 30-day money-back guarantee on all paid plans. No questions asked.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="text-center">
+    <div class="container">
+      <h2 class="fw-bold mb-3">Ready to get started?</h2>
+      <p class="text-muted mb-4">Try PlayStore Pro free for 7 days. No credit card needed.</p>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="register.html" class="btn btn-primary btn-lg">Start Free Trial</a>
+        <a href="contact.html" class="btn btn-outline-primary btn-lg">Talk to Sales</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-main footer-compact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-brand"><span class="brand-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span>PlayStore</div>
+        <p class="small mb-3">Discover, download, and enjoy millions of apps, games, and digital content worldwide.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <div class="footer-heading">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Developer Docs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="404.html">Report Issue</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-5 col-md-6">
+        <div class="footer-heading">Stay Updated</div>
+        <p class="small mb-3">Get the latest app releases and deals in your inbox.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <div class="newsletter-input-group mb-2">
+            <input type="email" placeholder="Enter your email…" required />
+            <button class="btn btn-primary btn-sm">Subscribe</button>
+          </div>
+        </form>
+        <p class="small" style="color:#5f6368;">No spam, unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <span>© 2026 PlayStore. All rights reserved.</span>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-muted small">Privacy</a>
+        <a href="#" class="text-muted small">Terms</a>
+        <a href="dashboard.html" class="text-muted small">Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<button class="back-to-top"><i class="bi bi-arrow-up"></i></button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
